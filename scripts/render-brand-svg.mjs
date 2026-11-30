@@ -13,7 +13,7 @@ catch {
 }
 const [src, dest] = process.argv.slice(2);
 if (!src || !dest) throw new Error('Usage: node scripts/render-brand-svg.mjs source.svg output.png');
-const browser = await playwright.chromium.launch({ headless: true, args: ['--no-sandbox'] });
+const browser = await playwright.chromium.launch({ headless: true, executablePath: process.env.BRAND_CHROMIUM_PATH || undefined, args: ['--no-sandbox'] });
 try {
   const page = await browser.newPage({viewport:{width:1024,height:1024}, deviceScaleFactor:1, colorScheme:'light'});
   const svg = readFileSync(resolve(src),'utf8').replace('<svg ', '<svg width="1024" height="1024" ');

@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await playwright.chromium.launch({ headless: true });
+const browser = await playwright.chromium.launch({ headless: true, executablePath: process.env.BRAND_CHROMIUM_PATH || undefined });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light' });
   for (const [card, out] of [['home', 'og-image.png'], ['auth', 'assets/og/identity.png'], ['billing', 'assets/og/billing.png'], ['analytics', 'assets/og/analytics.png']]) {
